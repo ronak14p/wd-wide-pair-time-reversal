@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this study and the underlying Gaia catalogue."
+title: "Do wide pairs containing white dwarfs widen as often as they narrow?"
+authors:
+  - family-names: Patel
+    given-names: Ronak
+    affiliation: Avon Labs
+version: 1.0.0
+license:
+  - CC-BY-4.0
+  - MIT

@@ -1,0 +1,22 @@
+{
+  "catalog": "Gaia EDR3 via El-Badry, Rix & Heintz 2021, J/MNRAS/506/2269/catalog",
+  "doi": "10.1093/mnras/stab323",
+  "queries": [
+    {
+      "start_utc": "2026-12-18T20:36:05.999058+00:00",
+      "end_utc": "2026-12-18T20:36:51.493583+00:00",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FMNRAS%2F506%2F2269%2Fcatalog&-out=Source1%2CSource2%2CBinType%2CRA_ICRS%2CDE_ICRS%2CRA2deg%2CDE2deg%2CPlx1%2CPlx2%2CpmRA1%2CpmRA2%2CpmDE1%2CpmDE2%2Ctheta%2CsepAU%2CR%2CRUWE1%2CRUWE2%2CDup1%2CDup2%2Cdr2RV1%2Cdr2RV2%2CGmag1%2CGmag2&BinType=WDMS&R=%3C0.01&sepAU=300..10000&-out.max=50000",
+      "rows": 13842,
+      "response_sha256": "7ece0f496d8d9f5f0651f591536275881aa83813746adc57bc09e31f2732fbfd",
+      "content_sha256": "28b5c7b774ebc0657a2b4c0bc5f2fea45b9e2dc454b7b6250bfd71666a00d196"
+    },
+    {
+      "start_utc": "2026-12-18T20:36:51.496415+00:00",
+      "end_utc": "2026-12-18T20:37:00.423738+00:00",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FMNRAS%2F506%2F2269%2Fcatalog&-out=Source1%2CSource2%2CBinType%2CRA_ICRS%2CDE_ICRS%2CRA2deg%2CDE2deg%2CPlx1%2CPlx2%2CpmRA1%2CpmRA2%2CpmDE1%2CpmDE2%2Ctheta%2CsepAU%2CR%2CRUWE1%2CRUWE2%2CDup1%2CDup2%2Cdr2RV1%2Cdr2RV2%2CGmag1%2CGmag2&BinType=WDWD&R=%3C0.01&sepAU=300..10000&-out.max=50000",
+      "rows": 1113,
+      "response_sha256": "baf4c1aa38692b69ca811cc32b7186832f2b39db6c13e6ec60795b8c9811f623",
+      "content_sha256": "cd0ecce4ed4b8dc15ef6d66231c385f2e84c795d4ace0cb5620e60409460d87f"
+    }
+  ]
+}

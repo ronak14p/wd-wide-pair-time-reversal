@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{graphicx,amsmath,booktabs}
+\input{numbers}
+\newcommand{\kms}{\ensuremath{\mathrm{km\,s^{-1}}}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Do wide pairs containing white dwarfs\\[4pt] widen as often as they narrow?}\\[10pt]
+{\large Ronak Patel}\\Avon Labs
+\end{center}
+\begin{abstract}
+We use time-reversal symmetry as a null test of Gaia EDR3 relative astrometry and catalogue selection in \resWDMSused{} white dwarf--main sequence pairs and \resWDWDused{} double white dwarfs. Widening and narrowing counts are consistent with balance after twelve tests. Across three bins from 300 to 10,000 au, all simultaneous 95\% separation-rate median intervals for mixed pairs lie within $[\reslower,\resupper]$ \kms{} to quoted precision. Injecting a common projected shift of $0.1$ \kms{} into the selected mixed pairs gives recovery probability at least \resstrong{} to five decimals. The roughly $0.05$ \kms{} sensitivity to median offsets is too coarse to constrain white dwarf mass loss.
+\end{abstract}
+
+\section{Physical question and prior art}
+An orbit can expand without a lasting preference for widening. At separation $r$, sudden isotropic loss of mass $\Delta M$ preserves instantaneous velocity and raises specific orbital energy $v^2/2-GM/r$ by $G\Delta M/r$. An initially circular orbit acquires outward radial acceleration $G\Delta M/r^2$. Phase mixing can erase this signature.
+
+For fixed mass, reversing velocity leaves the two-body equations invariant under time reversal. If phases are mixed and opposite senses of motion equally populated at fixed orbital geometry, the distribution at fixed position is even in velocity. Projecting along any fixed sky direction preserves this symmetry. So does selection that is even under velocity reversal. A surplus of widening pairs would challenge this joint hypothesis, with observing effects among the possible explanations.
+
+Let $\gamma$ be the projected angle between separation and relative velocity in a common tangent basis. Holding distance fixed for the apparent separation $s$, projection gives
+\[
+ds/dt=|\Delta\mathbf v_{\perp}|\cos\gamma,\qquad
+\operatorname{sign}(ds/dt)=\operatorname{sign}(\cos\gamma).
+\]
+The angle method dates to Tokovinin (1998, AstL 24, 178) and Tokovinin \& Kiyaeva (2016, MNRAS 456, 2070). Folding $\gamma$ about $90^\circ$ assumes time-reversal symmetry and discards this sign. Hwang, Ting \& Zakamska (2022, MNRAS 512, 3383) retained the full range and explicitly checked symmetry for disruption. Hwang \& Zakamska (2025, arXiv:2508.08364) folded the angles for white dwarf binaries. El-Badry \& Rix (2018, arXiv:1807.06011) studied separation breaks and recoil. We make no priority claim. Our contribution is a calibrated, multiplicity-corrected test of the familiar symmetry assumption for remnant pairs.
+\newpage
+\section{Data and measurement}
+We queried VizieR J/MNRAS/506/2269/catalog, the Gaia EDR3 pair catalogue of El-Badry, Rix \& Heintz (2021, MNRAS 506, 2269). We accept its photometric types, projected separations and chance-alignment statistic $R$. The query required $R<0.01$ and 300 to 10,000 au inclusive. It returned \resWDMSraw{} mixed pairs (WDMS) and \resWDWDraw{} double remnants (WDWD). Neither component may be flagged as duplicated and both must have renormalized unit weight error below 1.4. This leaves \resWDMSclean{} and \resWDWDclean{}, respectively. We then require at least $3''$ separation to reduce blending. Bins A, B and C are left-closed, right-open intervals with edges 300, 1000, 3000 and 10,000 au. No source identifier recurs.
+
+Let $\mathbf n_i$ be the unit sightlines, $\theta$ their angle, and $\mathbf h=(\mathbf n_1\times\mathbf n_2)/\sin\theta$. Write the catalogue proper motion as a vector $\boldsymbol\mu_i$ in the local east and north basis, including the catalogue cosine factor in the east component. Differentiating $\cos\theta=\mathbf n_1\cdot\mathbf n_2$ gives
+\[
+\dot\theta=\boldsymbol\mu_2\cdot(\mathbf h\times\mathbf n_2)
+-\boldsymbol\mu_1\cdot(\mathbf h\times\mathbf n_1).
+\]
+Positive values mean widening regardless of component order. The perpendicular diagnostic is $(\boldsymbol\mu_2-\boldsymbol\mu_1)\cdot\mathbf h$. Multiplying each by $4.74047/\varpi_1$ converts mas per year and primary parallax in mas to \kms{} via the speed of one au per year. This compares local directions along a great circle. It does not remove perspective.
+
+\section{Null tests and injection recovery}
+For each of two types, three bins and two axes we count positive signs $J$ among $n$ measurements. There are no ties. Independent fair signs give $J\sim\mathrm{Bin}(n,1/2)$. We double the smaller inclusive tail and multiply by 12, capped at unity. Let $k$ be the largest integer with $2P(J\le k)\le0.05/12$. The interval between order statistics $k+1$ and $n-k$ then covers the continuous population median with at least 95\% simultaneous coverage across the family under independent identically distributed sampling within each cell. Bonferroni requires no independence between tests.
+
+We scramble signs analytically, keeping each measured absolute separation speed. Add a common outward offset $d$ after scrambling. Exactly $m$ magnitudes below $d$ become positive with certainty, leaving $J_d=m+\mathrm{Bin}(n-m,1/2)$ for the chosen offsets. Recovery is the probability of $J_d\le k$ or $J_d\ge n-k$ in that cell. This integrates over every scramble without Monte Carlo error. The zero column below measures the false alarm probability. Negative offsets give identical power by symmetry.
+\newpage
+\section{Results}
+The smallest separation-rate $p$ is \resminrad{} before correction. The most uneven split is perpendicular to separation in WDMS B, with adjusted $p=\resbest$. Its direction and the absence of a corresponding widening excess give no evidence for coherent expansion.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Sample & Axis & $n$ & $J$ & Median & Low & High & $p$ & Adjusted\\
+\midrule
+\input signs.tex 
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.96\linewidth}{\small Table 1. Signed apparent velocities in \kms{} and simultaneous median limits. The rad axis measures projected separation change, distinct from line-of-sight velocity. The side axis is the perpendicular diagnostic.}
+\medskip
+
+\includegraphics[width=.76\linewidth]{flow.pdf}
+
+\parbox{.96\linewidth}{\small Figure 1. Medians and simultaneous intervals from Table 1. The horizontal scales differ to show the weaker precision for double remnants.}
+\medskip
+
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Sample & 0 & 0.025 & 0.05 & 0.10 & 0.20 & 0.40\\
+\midrule
+\input power.tex 
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.96\linewidth}{\small Table 2. Exact conditional rejection probabilities by injected offset in \kms{}, rounded to five decimals. A displayed unity can include a small miss probability.}
+\end{center}
+The null rejection rate peaks at \respeak{}. At $0.10$ \kms{}, recovery for WDWD reaches only \resweak{} at best.
+\newpage
+\section{Physical scale and perspective}
+For scale only, set semimajor axis equal to measured projected separation $s$ in au and take total mass $M=1.4$ (WDMS) or $1.2$ (WDWD) in solar units. Kepler's law gives $P=(s^3/M)^{1/2}$ years and circular speed $v=2\pi(4.74047)s/P$ in \kms{}. Table 3 gives medians and the ratio of our reference $0.05$ \kms{} to median speed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Sample & $P$ (kyr) & $v$ & Ratio (\%) & $u_{100}$ & $u_{1000}$ & $N_{\rm RV}$ & Before & After\\
+\midrule
+\input scales.tex
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.96\linewidth}{\small Table 3. Illustrative orbital scales, transient scales $u$ in m/s and median separation rates before and after perspective adjustment in the RV subset. Other speeds are in \kms{}. Dashes indicate no velocities.}
+\end{center}
+
+\textbf{Phase mixing.} For a steady supply of remnants observed across a cooling-age span $T$, a transient lasting one orbital period occupies a fraction of order $P/T$ when $P\ll T$. Even assigning speed $v$ coherently during that phase gives a mean scale $u_T=vP/T$ of order $10^{-3}$ \kms{} or less for the bin medians at illustrative $T=100$ and 1000 Myr. These are benchmarks for cooling ages spanning hundreds of Myr to Gyr (see e.g. Barrientos et al., arXiv:2407.18763), not ages measured here. A few periods of coherence would multiply the estimate accordingly. The mixing time depends on the spread of orbital frequencies. This duty-cycle argument neither predicts a median nor bounds a young subsample.
+
+\textbf{Escape.} A pair escaping radially across the projected window at a constant $1$ \kms{} traverses it in $\rescrossing$ kyr. The catalogue's relative proper motion cut also rejects sufficiently fast projected escapers. Slow or foreshortened unbound pairs can survive the cut. No escape fraction is inferred.
+
+\textbf{Measured perspective term.} Differentiating the arc length $D\theta$ gives $D\dot\theta+V_r\theta$ exactly for a common distance $D$ and angle in radians. We add $V_r\theta$ for all \resrvcount{} pairs with a DR2 velocity, using the primary as a proxy for systemic motion. The median absolute correction is \resrvtyp{} \kms{}. There are \resrvflips{} sign changes and the largest absolute bin median shift is \resrvshift{} \kms{}. This bright subset cannot establish the correction for the remaining pairs. The primary tests use apparent motion throughout.
+
+\textbf{Sensitivity envelope.} Allowing each systemic velocity independently between $-100$ and $+100$ \kms{}, we recompute the lower order statistic after subtracting $100\theta$ and the upper after adding it. Monotonicity brackets all such corrections. The largest WDMS upper endpoint becomes \resworst{} \kms{} (Table 4). Faster systems and unequal component distances fall outside this exercise.
+\newpage
+\section{Limitations and systematics}
+\textbf{Selection.} El-Badry et al. use the magnitude of the proper motion difference in the orbital cut and magnitude-based features in $R$. Reversing the measured difference leaves these quantities unchanged, so no direct sign preference is expected. Coordinate projection, matching and astrometric errors may still affect the observed split. The injected offset is a phenomenological shift of a projected rate after selection. It models neither three-dimensional expansion nor survey completeness.
+
+\textbf{Crowding.} We repeat the medians with at least $6''$ separation, $R<0.001$ and both fit statistics below 1.2 (strict), or separately with both $G<19$ (bright). Some signs reverse. These descriptive checks probe blending and different magnitude distributions. They cannot exclude inner companions, misclassification or chance alignments. Smooth astrometric errors largely cancel within close pairs and project differently across position angles. Residual spatial correlations could still violate independent signs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Sample & $n_s$ & Strict & $n_b$ & Bright & Alternate & Low & High\\
+\midrule
+\input checks.tex
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.96\linewidth}{\small Table 4. Separation-rate medians in \kms{} under stricter cuts and with secondary parallax (alternate, original sample). Final columns give the perspective envelope.}
+\end{center}
+
+\textbf{Orientation and calibration.} The transverse component also reverses with time. It checks for preferred handedness relative to the brightness-ordered pair axis, assuming balanced orbit orientations. A common rigid frame spin preserves angular separation but can affect this transverse diagnostic. Magnitude-dependent spin can differ between components and affect either axis. We did not apply the $G<13$ frame correction of Cantat-Gaudin \& Brandt (2021, arXiv:2103.07432) or the EDR3 parallax zero-point correction of Lindegren et al. (2021, A\&A 649, A4). Positive parallax rescaling preserves signs for fixed membership.
+
+\section{Conclusion}
+The mixed pairs pass a time-reversal consistency check of Gaia relative astrometry and catalogue selection at roughly $0.05$ \kms{}, about 4--10\% of the illustrative circular speeds. This does not establish freedom from systematics. Phase mixing and selection make the test insensitive to ordinary mass-loss transients or individual kicks. A targeted search would require independently dated young remnants.
+
+\section{Data availability}
+The accompanying archive contains the VizieR extracts, query URLs and UTC times, numerical tables, figure code and verification script. We acknowledge ESA Gaia, the Gaia Data Processing and Analysis Consortium, CDS VizieR and the catalogue authors. The source article DOI is 10.1093/mnras/stab323.
+\end{document}
